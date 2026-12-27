@@ -1,0 +1,23 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+.vercel/
+.netlify/
+
+# Tooling and editor files
+node_modules/
+.cache/
+.vscode/
+.idea/
+*.log
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local exports
+*.zip
+Ankit-Kumar-Resume.pdf

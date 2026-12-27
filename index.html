@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ankit Kumar — Software Developer</title>
+  <meta name="description" content="Ankit Kumar is a software developer and B.Tech computer science student based in Kolkata, India. Explore AARAMBH, Gmail AI Sorter, technical skills and achievements.">
+  <meta name="theme-color" content="#080a0b">
+  <link rel="preload" as="font" href="assets/geist-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/geist-mono-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/favicon.svg">
+  <script>
+    const profile = {
+      name: "Ankit Kumar",
+      role: "Software Developer",
+      focus: "Building full-stack projects",
+      intro: "I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.",
+      location: "Kolkata, India",
+      email: "dev.ankit8945@gmail.com",
+      github: "https://github.com/ankit8945",
+      linkedin: "https://www.linkedin.com/in/ankitkumar8945",
+      about: "I’m interested in how interfaces help people make decisions. With AARAMBH, that meant showing local stories alongside a map. With Gmail AI Sorter, it meant helping readers spot which messages to open first.",
+      learning: "I’m currently studying data structures and algorithms in C++ and learning how to build APIs with Node.js and Express.",
+      stage: "Second year",
+      degree: "B.Tech in Computer Science and Engineering",
+      college: "Netaji Subhash Engineering College, Kolkata",
+      contact: "Have a project in mind or an internship opportunity? I’d love to hear from you.",
+      resume: ""
+    };
+
+    const projects = [
+      {
+        name: "AARAMBH",
+        category: "Heritage & travel",
+        image: "assets/aarambh.webp",
+        summary: "An interactive travel map that connects Indian destinations with local stories, food and crafts.",
+        decision: "Source transparency",
+        resumeSummary: "Built a heritage discovery prototype with a team. Combined place search, Leaflet maps and weather forecasts to help travellers plan routes around local heritage.",
+        challenge: "A traveller can find a monument on a map and still miss the craft traditions, food and local stories around it.",
+        approach: "Our team built a prototype that starts with a place search. Travellers can explore nearby heritage on a Leaflet map, check the weather and plan an itinerary without switching between apps.",
+        detail: "The design distinguishes community contributions from verified information so readers can see where a story comes from.",
+        stack: "React, TypeScript, Leaflet, Node.js, Open-Meteo",
+        repo: "https://github.com/ankit8945/Aarambh-Discover--India",
+        video: "https://youtu.be/4D9boOYaTxk",
+        demo: "https://aarambhdiscoverindia.web.app"
+      },
+      {
+        name: "Gmail AI Sorter",
+        category: "AI & productivity",
+        image: "assets/sorter.webp",
+        summary: "A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.",
+        decision: "Read-only access",
+        resumeSummary: "Worked with Team Hexa to connect Gmail through Google OAuth, classify messages with Gemini and display filters and category counts in a React dashboard.",
+        challenge: "Application updates and deadlines can get buried between newsletters and routine notifications.",
+        approach: "I worked with Team Hexa on an inbox dashboard for What The Hack. Users connect Gmail through Google OAuth. The server fetches messages through the Gmail API and uses Gemini to categorise them.",
+        detail: "Users can filter messages and see category counts in the React dashboard. Read-only permissions let them try these views without changing the original inbox.",
+        stack: "React, Express, Gmail API, Gemini, OAuth 2.0",
+        repo: "https://github.com/ankit8945/Gmail-AI-Sorter",
+        video: "",
+        demo: "https://gmail-ai-sorter-orpin.vercel.app"
+      },
+    ];
+
+    const skills = [
+      { title: "Languages", items: "C, C++, JavaScript, TypeScript, Python" },
+      { title: "Frontend", items: "React, HTML, CSS, Tailwind CSS, Vite" },
+      { title: "Backend & APIs", items: "Node.js, Express, REST APIs, Google OAuth, Gemini API" },
+      { title: "Tools & platforms", items: "Git, GitHub, VS Code, Vercel, Firebase" },
+    ];
+    const highlights = [
+      { year: "2026", title: "Smart India Hackathon (SIH)", detail: "AARAMBH was selected in the college round. The next-round result is pending." },
+      { year: "2026", title: "GDG On Campus NSEC", detail: "Top 30 selection" },
+      { year: "2026", title: "What The Hack", detail: "Built Gmail AI Sorter with Team Hexa" },
+      { year: "2026", title: "Algothon", detail: "Participant at NSEC" },
+    ];
+
+    // Apply the saved theme before the first paint.
+    try {
+      if (localStorage.getItem("ak-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <!-- discovery -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Ankit Kumar — Software Developer">
+  <meta property="og:description" content="Ankit Kumar is a software developer and B.Tech computer science student based in Kolkata, India. Explore AARAMBH, Gmail AI Sorter, technical skills and achievements.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Ankit Kumar","description":"I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.","sameAs":["https://github.com/ankit8945","https://www.linkedin.com/in/ankitkumar8945"]},"hasPart":[{"@type":"SoftwareSourceCode","name":"AARAMBH","description":"An interactive travel map that connects Indian destinations with local stories, food and crafts.","codeRepository":"https://github.com/ankit8945/Aarambh-Discover--India","url":"https://aarambhdiscoverindia.web.app"},{"@type":"SoftwareSourceCode","name":"Gmail AI Sorter","description":"A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.","codeRepository":"https://github.com/ankit8945/Gmail-AI-Sorter","url":"https://gmail-ai-sorter-orpin.vercel.app"}]}</script>
+  <!-- end discovery -->
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home" aria-label="Ankit Kumar home">
+        <svg viewBox="-3 -1 70 52" width="60" height="46" aria-hidden="true">
+          <g transform="rotate(-22 32 26)" fill="none" stroke="var(--accent)">
+            <path d="M1 26A31 9 0 0 1 63 26" stroke-width="1.8" opacity=".72"/>
+            <g class="orbit-track back" stroke="var(--accent)" fill="none" stroke-linecap="round">
+              <path d="M1 26A31 9 0 0 1 63 26" pathLength="100" stroke-width="4" stroke-dasharray="15 210" opacity=".45"/>
+              <path d="M1 26A31 9 0 0 1 63 26" pathLength="100" stroke-width="8" stroke-dasharray=".1 224.9"/>
+            </g>
+          </g>
+          <path d="M9 45 30 4h9l9 41H37l-5-26-13 26Z" fill="currentColor"/>
+          <g transform="rotate(-22 32 26)" fill="none">
+            <path d="M1 26A31 9 0 0 0 63 26" stroke="var(--bg)" stroke-width="6"/>
+            <path d="M1 26A31 9 0 0 0 63 26" stroke="var(--accent)" stroke-width="2.45"/>
+            <g class="orbit-track front" stroke="var(--accent)" fill="none" stroke-linecap="round">
+              <path d="M63 26A31 9 0 0 1 1 26" pathLength="100" stroke-width="4" stroke-dasharray="15 210" opacity=".45"/>
+              <path d="M63 26A31 9 0 0 1 1 26" pathLength="100" stroke-width="8" stroke-dasharray=".1 224.9"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="head-actions">
+        <button class="round theme" aria-label="Switch to light theme" title="Switch theme"><span data-icon="sun"></span></button>
+        <a href="#contact" class="btn contact-link"><span data-icon="mail"></span>Contact Me</a>
+        <button class="round hamburger" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <div class="status"><i aria-hidden="true"></i><span data-field="focus">Building full-stack projects</span></div>
+          <h1><span data-field="name">Ankit Kumar</span><span class="period">.</span></h1>
+          <div class="role"><span class="prompt" aria-hidden="true">&gt;</span><span data-field="role">Software Developer</span><span class="cursor" aria-hidden="true"></span></div>
+          <p data-field="intro">I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#projects"><span data-icon="folder"></span>View Projects</a>
+            <button class="btn" id="resume"><span data-icon="file"></span>Resume</button>
+          </div>
+          <div class="socials">
+            <a data-link="github" aria-label="GitHub profile" title="GitHub" data-icon="github" href="https://github.com/ankit8945"></a>
+            <a data-link="linkedin" aria-label="LinkedIn profile" title="LinkedIn" data-icon="linkedin" href="https://www.linkedin.com/in/ankitkumar8945"></a>
+            <a data-link="email" aria-label="Send email" title="Email Ankit" data-icon="mail" href="mailto:dev.ankit8945@gmail.com"></a>
+            <span class="divider"></span>
+            <span class="location"><span data-icon="pin"></span><span data-field="location">Kolkata, India</span></span>
+          </div>
+        </div>
+        <div class="visual" aria-label="Interactive wireframe sculpture">
+          <div class="grid"></div>
+          <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
+          <div class="mesh-stage" role="group" tabindex="0" aria-label="Trefoil mesh. Drag or use arrow keys to rotate. Press space to pause.">
+            <canvas id="knot" width="900" height="840" aria-hidden="true"></canvas>
+          </div>
+          <div class="motion-label"><span data-icon="rotate"></span><span>Drag to rotate</span></div>
+          <button class="motion" aria-label="Pause rotation" title="Pause rotation" data-icon="pause"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap block">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <span class="line"></span>
+        <a class="text-link more" data-link="github" data-repos="1" href="https://github.com/ankit8945?tab=repositories"><span data-icon="github"></span>All repositories</a>
+      </div>
+      <div id="cards"><!-- snapshot --><article class="card"><div class="card-info"><h3>AARAMBH</h3><p>An interactive travel map that connects Indian destinations with local stories, food and crafts.</p><div class="links"><a href="https://github.com/ankit8945/Aarambh-Discover--India">Source code</a><a href="https://aarambhdiscoverindia.web.app">Visit site</a><a href="https://youtu.be/4D9boOYaTxk">Demo video</a></div></div></article><article class="card"><div class="card-info"><h3>Gmail AI Sorter</h3><p>A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.</p><div class="links"><a href="https://github.com/ankit8945/Gmail-AI-Sorter">Source code</a><a href="https://gmail-ai-sorter-orpin.vercel.app">Visit site</a></div></div></article><!-- end snapshot --></div>
+    </section>
+    <section id="skills" class="wrap block">
+      <div class="section-head"><h2>Technical Skills</h2><span class="line"></span></div>
+      <div id="skill-list"><!-- snapshot --><div class="skill"><h3>Languages</h3><p>C, C++, JavaScript, TypeScript, Python</p></div><div class="skill"><h3>Frontend</h3><p>React, HTML, CSS, Tailwind CSS, Vite</p></div><div class="skill"><h3>Backend &amp; APIs</h3><p>Node.js, Express, REST APIs, Google OAuth, Gemini API</p></div><div class="skill"><h3>Tools &amp; platforms</h3><p>Git, GitHub, VS Code, Vercel, Firebase</p></div><!-- end snapshot --></div>
+    </section>
+    <section id="about" class="wrap block">
+      <div class="section-head"><h2>About Me</h2><span class="line"></span></div>
+      <div class="columns">
+        <div>
+          <p data-field="about">I’m interested in how interfaces help people make decisions. With AARAMBH, that meant showing local stories alongside a map. With Gmail AI Sorter, it meant helping readers spot which messages to open first.</p>
+          <p data-field="learning">I’m currently studying data structures and algorithms in C++ and learning how to build APIs with Node.js and Express.</p>
+          <div class="education">
+            <h3><span data-icon="cap"></span>Education</h3>
+            <strong data-field="degree">B.Tech in Computer Science and Engineering</strong>
+            <div data-field="college">Netaji Subhash Engineering College, Kolkata</div>
+          </div>
+        </div>
+        <div class="recognition">
+          <h3><span data-icon="award"></span>Achievements & events</h3>
+          <ul id="highlights"><!-- snapshot --><li><time>2026</time><div><strong>Smart India Hackathon (SIH)</strong><small>AARAMBH was selected in the college round. The next-round result is pending.</small></div></li><li><time>2026</time><div><strong>GDG On Campus NSEC</strong><small>Top 30 selection</small></div></li><li><time>2026</time><div><strong>What The Hack</strong><small>Built Gmail AI Sorter with Team Hexa</small></div></li><li><time>2026</time><div><strong>Algothon</strong><small>Participant at NSEC</small></div></li><!-- end snapshot --></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="block wrap">
+      <div class="section-head"><h2>Contact Me</h2><span class="line"></span></div>
+      <div class="contact-body">
+        <div>
+          <p data-field="contact">Have a project in mind or an internship opportunity? I’d love to hear from you.</p>
+          <div class="email-line">
+            <a data-link="email" data-field="email" href="mailto:dev.ankit8945@gmail.com">dev.ankit8945@gmail.com</a>
+            <button class="round copy" title="Copy email address" aria-label="Copy email address" data-icon="copy"></button>
+          </div>
+          <div id="copy-result" role="status"></div>
+        </div>
+        <div class="ctas">
+          <a class="btn primary" data-link="email" href="mailto:dev.ankit8945@gmail.com"><span data-icon="mail"></span>Email Me</a>
+          <a class="btn" data-link="linkedin" href="https://www.linkedin.com/in/ankitkumar8945"><span data-icon="linkedin"></span>LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>© <span id="year"></span> <span data-field="name">Ankit Kumar</span></div>
+    <a href="#home" class="text-link">Back to top</a>
+  </footer>
+  <dialog aria-labelledby="modal-title">
+    <div class="modal-bar">
+      <span id="modal-type"></span>
+      <button id="download" class="text-link"><span data-icon="file"></span>Download PDF</button>
+      <button id="print" class="round" aria-label="Print resume" title="Print resume"><span data-icon="printer"></span></button>
+      <button class="round close" autofocus aria-label="Close dialog"><span data-icon="close"></span></button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+  <script src="resume.js"></script>
+  <script src="portfolio.js"></script>
+  <script src="sculpture.js" defer></script>
+</body>
+</html>
