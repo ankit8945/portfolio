@@ -80,7 +80,7 @@
     ctx.clearRect(0, 0, w, h);
     const cx = w * .5,
       cy = h * .5;
-    ctx.fillStyle = lightTheme ? '#376b62' : '#bcff62';
+    ctx.fillStyle = lightTheme ? '#4c58a1' : '#bcff62';
     for (const [dx, dy, k, s] of dust) {
       const fade = Math.max(0, 1 - 3.1 * (dx * dx + dy * dy));
       ctx.globalAlpha = fade * (.2 + k * .86);
@@ -147,7 +147,7 @@
     const base = unit / (compact ? 49 : 60);
     for (let k = 1; k <= 24; k++) {
       const power = k / 24;
-      ctx.strokeStyle = lightTheme ? k > 17 ? '#0c342f' : k > 10 ? '#114e45' : '#3a6b61' : k > 18 ? '#beff62' : '#8fef2c';
+      ctx.strokeStyle = lightTheme ? k > 17 ? '#1a2466' : k > 10 ? '#313d93' : '#5663b3' : k > 18 ? '#beff62' : '#8fef2c';
       ctx.globalAlpha = lightTheme ? .16 + .83 * power : .05 + .66 * power;
       ctx.lineWidth = base * (.46 + .33 * power);
       ctx.beginPath();
@@ -165,7 +165,7 @@
       }
       ctx.stroke();
       ctx.globalAlpha = .16 + .84 * power;
-      ctx.fillStyle = lightTheme ? k > 15 ? '#10352f' : '#1b5047' : k >= 20 ? '#d6ff95' : '#aaff3d';
+      ctx.fillStyle = lightTheme ? k > 15 ? '#192064' : '#3543a1' : k >= 20 ? '#d6ff95' : '#aaff3d';
       const radius = base * (.5 + 1.05 * power);
       for (const i of bins[k]) ctx.fillRect(X[i] - radius * .5, Y[i] - radius * .5, radius, radius);
     }

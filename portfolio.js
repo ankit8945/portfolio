@@ -1,6 +1,12 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const icons = {
+  arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+  send: '<path d="m3 10 18-7-7 18-3-8-8-3ZM11 13 21 3"/>',
+  book: '<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>',
+  network: '<circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="m8 11 8-5m-8 7 8 5"/>',
+  branches: '<circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><path d="M5 8v4h14V8m-7 4v4"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
   moon: '<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/>',
@@ -66,13 +72,15 @@ document.title = profile.name + ' — ' + profile.role;
 const dialog = $('dialog');
 const modalBody = $('#modal-body');
 
-function openDialog(title, body, print = false) {
-  dialog.className = print ? 'resume-window' : 'project-window';
+function openDialog(title, body, type = 'project') {
+  dialog.className = type + '-window';
+  $('#modal-type').hidden = false;
   $('#modal-type').textContent = title;
+  $('#archive-back').hidden = true;
   modalBody.innerHTML = body;
-  $('#print').hidden = !print;
-  $('#download').hidden = !print;
-  dialog.showModal();
+  $('#print').hidden = type !== 'resume';
+  $('#download').hidden = type !== 'resume';
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
 
@@ -105,16 +113,134 @@ document.addEventListener('error', e => {
   if (e.target?.matches?.('.cover img')) e.target.remove();
 }, true);
 
+// Featured work and the complete project list share the same project objects.
+const homeProjects = featuredItems(projects);
+const homeEvents = featuredItems(highlights);
+const cvProjects = resumeItems(projects);
+const cvEvents = resumeItems(highlights);
 const cards = $('#cards');
-cards.innerHTML = projects.map(p => '<article class="card">' + cover(p) + '<div class="card-info"><p>' +
-  esc(p.summary) + '</p>' + tags(p) + actions(p) + '</div></article>').join('');
+
+cards.innerHTML = homeProjects.map(p =>
+  '<article class="card">' + cover(p) +
+  '<div class="card-info"><p>' + esc(p.summary) + '</p>' + tags(p) + actions(p) + '</div></article>'
+).join('');
+
 cards.querySelectorAll('article').forEach((card, i) => {
-  card.querySelectorAll('[data-about]').forEach(btn => btn.onclick = () => openProject(projects[i]));
+  card.querySelectorAll('[data-about]').forEach(button => {
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.onclick = () => openProject(homeProjects[i]);
+  });
 });
-$('#skill-list').innerHTML = skills.map((s, i) => '<div class="skill"><h3>' + icon(['code', 'screen', 'server',
-  'tools'][i]) + esc(s.title) + '</h3><p>' + esc(s.items) + '</p></div>').join('');
-$('#highlights').innerHTML = highlights.map(s => '<li><time>' + esc(s.year) + '</time><div><strong>' + esc(s.title) +
-  '</strong><small>' + esc(s.detail) + '</small></div></li>').join('');
+
+$('#all-projects').hidden = projects.length === homeProjects.length;
+$('#all-highlights').hidden = highlights.length === homeEvents.length;
+
+function openProjectList() {
+  const rows = projects.map((project, i) =>
+    '<li><button class="archive-project" data-project="' + i + '">' +
+    (project.image ? '<img src="' + esc(project.image) + '" alt="" loading="lazy">' : icon('folder')) +
+    '<span><strong>' + esc(project.name) + '</strong><small>' + esc(project.summary) + '</small></span>' +
+    icon('arrow') + '</button></li>'
+  );
+  openDialog('Work', '<div class="archive"><h2 id="modal-title">All Projects</h2>' +
+    '<ul>' + rows.join('') + '</ul></div>', 'archive');
+
+  modalBody.querySelectorAll('[data-project]').forEach(button => {
+    button.onclick = () => {
+      const index = Number(button.dataset.project);
+      const scroll = dialog.scrollTop;
+      openProject(projects[index]);
+      $('#modal-type').hidden = true;
+      const back = $('#archive-back');
+      back.hidden = false;
+      back.focus({ preventScroll: true });
+      back.onclick = () => {
+        openProjectList();
+        dialog.scrollTop = scroll;
+        modalBody.querySelectorAll('[data-project]')[index].focus({ preventScroll: true });
+      };
+    };
+  });
+}
+$('#all-projects').onclick = openProjectList;
+
+// Skill badges
+function skillIcon(label) {
+  const mark = window.skillMarks?.[label];
+  if (!mark) {
+    if (label === 'DSA in C++') return icon('branches');
+    if (label.includes('API')) return icon('network');
+    return icon('code');
+  }
+  const palette = mark.dark ? ' style="--night:' + mark.dark + ';--day:' + mark.light + '"' : '';
+  return '<svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"' + palette +
+    '><path fill="currentColor" d="' + mark.path + '"/></svg>';
+}
+
+function chips(labels) {
+  return '<ul class="skill-tags">' + labels.map(label =>
+    '<li>' + skillIcon(label) + esc(label) + '</li>'
+  ).join('') + '</ul>';
+}
+
+$('#skill-list').innerHTML = skills.map((group, i) => {
+  const items = group.items.split(',').map(item => item.trim()).filter(Boolean);
+  const symbol = ['code', 'screen', 'server', 'tools'][i] || 'code';
+  return '<div class="skill"><h3>' + icon(symbol) + esc(group.title) + '</h3>' + chips(items) + '</div>';
+}).join('');
+
+$('#learning-now').innerHTML = learningNow.length
+  ? '<h3>' + icon('book') + 'Currently Learning</h3>' + chips(learningNow)
+  : '';
+
+// Event marks can also be replaced by local image paths or HTTPS URLs.
+const eventMarks = {
+  gdg: '<g fill="none" stroke-linecap="round" stroke-width="5.4">' +
+    '<path stroke="#ea4335" d="M12 10 4 16"/><path stroke="#4285f4" d="m4 16 8 6"/>' +
+    '<path stroke="#f8b709" d="m20 22 8-6"/><path stroke="#34a853" d="m28 16-8-6"/></g>',
+  wth: '<path fill="none" stroke="#ad83fc" stroke-width="3.6" stroke-linejoin="round" d="m3 8 6 17 7-15 7 15 6-17"/>' +
+    '<path fill="#f69736" d="M15 3h9l-9 12 2-7h-5Z"/>',
+  algothon: '<path fill="#588bf2" d="M2 27 14 5h5l-3 7-8 15Z"/>' +
+    '<path fill="#26b3ab" d="m20 10 10 17H13l3-5h5l-4-7Z"/>'
+};
+
+const localAsset = path => /^\.?\/?assets\/[a-z0-9_./ -]+$/i.test(path || '') && !path.includes('..');
+
+function eventMark(logo) {
+  let content = icon('award');
+  if (logo === 'sih' && window.sihEmblem) {
+    content = '<img src="' + window.sihEmblem + '" alt="">';
+  } else if (localAsset(logo) || web(logo)) {
+    content = '<img src="' + esc(logo) + '" loading="lazy" alt="">';
+  } else if (Object.hasOwn(eventMarks, logo)) {
+    content = '<svg viewBox="0 0 32 32" aria-hidden="true">' + eventMarks[logo] + '</svg>';
+  }
+  return '<span class="event-mark" aria-hidden="true">' + content + '</span>';
+}
+
+function eventRow(item, withYear = true) {
+  const proof = item.certificate;
+  const link = web(proof) || localAsset(proof)
+    ? '<a class="proof" href="' + esc(proof) + '"' + external + '>' + icon('file') + 'View Certificate</a>'
+    : '';
+  const date = withYear ? '<time>' + esc(item.year) + '</time>' : '';
+  return '<li>' + eventMark(item.logo) + '<div class="event-info"><div class="event-heading"><strong>' +
+    esc(item.title) + '</strong>' + date + '</div><small>' + esc(item.detail) + '</small>' + link + '</div></li>';
+}
+
+$('#highlights').innerHTML = homeEvents.map(item => eventRow(item)).join('');
+
+$('#all-highlights').onclick = () => {
+  const years = [...new Set(highlights.map(item => String(item.year)))].sort((a, b) => Number(b) - Number(a));
+  const groups = years.map(year => {
+    const events = highlights.filter(item => String(item.year) === year);
+    return '<section><h3>' + esc(year) + '</h3><ul class="event-list">' +
+      events.map(item => eventRow(item, false)).join('') + '</ul></section>';
+  });
+  openDialog('Timeline', '<div class="archive"><h2 id="modal-title">All Achievements</h2>' +
+    groups.join('') + '</div>', 'archive');
+};
+
 
 function resumeProject(p) {
   const links = [web(p.repo) ? ref(p.repo, 'Code') : '', web(p.demo) ? ref(p.demo, 'Visit Site') : '', web(p.video) ?
@@ -135,17 +261,17 @@ $('#resume').onclick = () => {
     ref(profile.linkedin, icon('linkedin') + 'LinkedIn') : '') + '</div></div>';
   const section = (title, content) => content ? '<section><h3>' + title + '</h3>' + content + '</section>' : '';
   const tech = skills.map(s => '<div class="cv-skill"><b>' + esc(s.title) + '</b><span>' + esc(s.items) + '</span></div>').join('');
-  const events = highlights.map(s => '<div class="cv-event"><time>' + esc(s.year) + '</time><div><b>' + esc(s.title) +
+  const events = cvEvents.map(s => '<div class="cv-event"><time>' + esc(s.year) + '</time><div><b>' + esc(s.title) +
     '</b> — ' + esc(s.detail) + '</div></div>').join('');
   const school = '<h4>' + esc(profile.degree) + (profile.stage ? ' · ' + esc(profile.stage) : '') + '</h4><p>' +
     esc(profile.college) + '</p>';
-  openDialog('Resume', '<div class="sheet">' + head + section('Projects', projects.map(resumeProject).join('')) +
+  openDialog('Resume', '<div class="sheet">' + head + section('Projects', cvProjects.map(resumeProject).join('')) +
     section('Technical skills', tech) + section('Education', school) + section('Achievements & events', events) +
-    '</div>', true);
+    '</div>', 'resume');
 };
 $('#print').onclick = () => window.print();
 $('#download').onclick = () => {
-  const bytes = resumePDF(profile, projects, skills, highlights);
+  const bytes = resumePDF(profile, cvProjects, skills, cvEvents);
   const url = URL.createObjectURL(new Blob([bytes], {
     type: 'application/pdf'
   }));
@@ -191,10 +317,13 @@ function menu(open) {
 
 $('.hamburger').onclick = () => menu(!$('#nav').classList.contains('open'));
 document.addEventListener('click', e => {
-  if (!e.target.closest('.hamburger') && $('#nav').classList.contains('open')) menu(false);
+  if (!e.composedPath().includes($('.hamburger')) && $('#nav').classList.contains('open')) menu(false);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') menu(false);
+  if (e.key === 'Escape' && $('#nav').classList.contains('open')) {
+    menu(false);
+    $('.hamburger').focus();
+  }
 });
 
 const navLinks = Array.from($$('nav a,.contact-link'));
@@ -241,6 +370,70 @@ $('.copy').onclick = async () => {
   setTimeout(() => msg.textContent = '', 3200);
 };
 
+// Submit only after a visitor explicitly sends the contact form.
+const form = $('#contact-form');
+const feedback = $('#form-status');
+const submit = form.querySelector('button[type=submit]');
+form.action = 'https://formsubmit.co/' + profile.email;
+
+function reportMessage(text, state) {
+  feedback.dataset.state = state;
+  feedback.textContent = text;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+
+  const data = new FormData(form);
+  if (data.get('_honey')) return;
+  const message = {};
+  for (const field of ['name', 'email', 'subject', 'message']) {
+    const value = data.get(field).trim();
+    if (!value) {
+      form.elements.namedItem(field).focus();
+      reportMessage('Please fill in each field.', 'error');
+      return;
+    }
+    message[field] = value;
+  }
+
+  if (location.protocol === 'file:') {
+    reportMessage('Use the live site to submit this form, or reach me by email.', 'error');
+    return;
+  }
+  message._subject = 'Portfolio · ' + message.subject;
+  submit.disabled = true;
+  form.setAttribute('aria-busy', 'true');
+  reportMessage('Sending…', 'pending');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/' + profile.email, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(message),
+      signal: controller.signal
+    });
+    const result = await response.json();
+    if (/activat|confirm your email|verify your email/i.test(result.message || '')) {
+      reportMessage('Form activation is pending. Please use the email link instead.', 'error');
+      return;
+    }
+    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+      throw new Error('Submission failed');
+    }
+    form.reset();
+    reportMessage('Thanks! Your message was submitted.', 'success');
+  } catch {
+    reportMessage('Couldn’t confirm delivery. Please try again or use the email link.', 'error');
+  } finally {
+    clearTimeout(timer);
+    submit.disabled = false;
+    form.removeAttribute('aria-busy');
+  }
+});
+
 
 // Reveal milestones in order when they enter the viewport.
 
@@ -251,7 +444,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const row = entry.target;
-      row.style.setProperty('--delay', sequence++ * 325 + 'ms');
+      row.style.setProperty('--delay', sequence++ * 100 + 'ms');
       row.classList.add('reached');
       watchMilestones.unobserve(row);
     }

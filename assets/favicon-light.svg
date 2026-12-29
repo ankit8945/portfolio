@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -10 70 70"><rect x="-3" y="-10" width="70" height="70" rx="15" fill="#cfd3cf"/>
-          <g transform="rotate(-22 32 26)" fill="none" stroke="#105a52">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -10 70 70"><rect x="-3" y="-10" width="70" height="70" rx="15" fill="#e4e8f6"/>
+          <g transform="rotate(-22 32 26)" fill="none" stroke="#4539aa">
             <path d="M1 26A31 9 0 0 1 63 26" stroke-width="1.8" opacity=".72"/>
-            <g id="orbit-back" stroke="none" fill="#105a52"></g>
+            <g id="orbit-back" stroke="none" fill="#4539aa"></g>
           </g>
-          <path d="M9 45 30 4h9l9 41H37l-5-26-13 26Z" fill="#192623"/>
+          <path d="M9 45 30 4h9l9 41H37l-5-26-13 26Z" fill="#182043"/>
           <g transform="rotate(-22 32 26)" fill="none">
-            <path d="M1 26A31 9 0 0 0 63 26" stroke="#cfd3cf" stroke-width="6"/>
-            <path d="M1 26A31 9 0 0 0 63 26" stroke="#105a52" stroke-width="2.45"/>
-            <circle cx="58" cy="30.9" r="4.5" fill="#105a52"/>
+            <path d="M1 26A31 9 0 0 0 63 26" stroke="#e4e8f6" stroke-width="6"/>
+            <path d="M1 26A31 9 0 0 0 63 26" stroke="#4539aa" stroke-width="2.45"/>
+            <circle cx="58" cy="30.9" r="4.5" fill="#4539aa"/>
           </g>
         </svg>

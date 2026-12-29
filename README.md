@@ -1,8 +1,8 @@
 # Ankit Kumar · Portfolio
 
-My personal portfolio brings together my web projects, technical skills and hackathon work. I built it with HTML, CSS and vanilla JavaScript.
+My personal portfolio brings together my web projects, technical skills and hackathon work. It runs on HTML, CSS and vanilla JavaScript.
 
-[GitHub](https://github.com/ankit8945) · [LinkedIn](https://www.linkedin.com/in/ankitkumar8945) · [Email](mailto:dev.ankit8945@gmail.com)
+[Portfolio](https://ankit8945.vercel.app/) · [GitHub](https://github.com/ankit8945) · [LinkedIn](https://www.linkedin.com/in/ankitkumar8945) · [Email](mailto:dev.ankit8945@gmail.com)
 
 ## Featured work
 
@@ -26,11 +26,18 @@ To preview it over HTTP, run `python -m http.server 8000` in the repository root
 
 ## Content
 
-The first script in `index.html` defines `profile`, `projects`, `skills` and `highlights`. Each entry in `projects` supplies one card and one résumé entry.
+The first script in `index.html` defines `profile`, `projects`, `skills`, `learningNow` and `highlights`. The page reads these values on load. The generated résumé uses the same project and achievement records when `profile.resume` is empty.
+
+- `featured` controls homepage visibility. The first four eligible records appear in array order. A full list becomes available when any records are omitted. The achievement archive groups events by year.
+- `showInResume` controls résumé preview, print and PDF inclusion independently.
+- Both flags default to `true`. Learning topics appear only on the website.
+- An achievement supports a four-digit `year`, `title`, `detail`, optional `logo` and optional `certificate`. Certificate links accept HTTPS URLs and local files such as `assets/certificates/event.pdf`. Empty links stay hidden. Logo values can reference local images, remote images or the bundled event marks.
 
 ```js
 {
   name: "AARAMBH",
+  featured: true,
+  showInResume: true,
   category: "Heritage & travel",
   image: "assets/aarambh.webp",
   summary: "Explore Indian heritage sites, local stories and crafts on a map.",
@@ -50,10 +57,14 @@ node sync-content.mjs
 node --test
 ```
 
+## Contact
+
+The contact form sends the visitor’s name, email, subject and message to [FormSubmit](https://formsubmit.co/) for forwarding to the address in `profile.email`. The first submission from the hosted site triggers an activation email. The recipient must confirm the form and test delivery. The direct email link remains available. Local file previews do not send messages.
+
 ## Deployment
 
-Publish the repository root as a static site. Keep `index.html`, `style.css`, `portfolio.js`, `resume.js`, `sculpture.js` and the `assets` directory together. All asset paths are relative.
+`vercel.json` runs `node sync-content.mjs` at build time and publishes the static root. The script refreshes the fallback HTML, canonical URL and social metadata from the data in `index.html`. Change `profile.site` when moving to a different primary domain. Keep local images and certificates in `assets`.
 
-## Fonts
+## Assets
 
-Geist and Geist Mono are bundled under the [SIL Open Font License](assets/OFL.txt).
+Geist and Geist Mono are bundled under the [SIL Open Font License](assets/OFL.txt). Technology icons come from [Simple Icons](https://simpleicons.org/). The SIH emblem comes from the 2026 project presentation. The other event badges are illustrative marks. Brand names and logos belong to their respective owners.
