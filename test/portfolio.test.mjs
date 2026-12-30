@@ -18,6 +18,9 @@ test('local scripts, styles, fonts and project covers exist', () => {
     ...Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), match => match[1]),
     ...Array.from(read('style.css').matchAll(/url\(([^)]+)\)/g), match => match[1]),
     ...projects.map(project => project.image),
+    ...projects.map(project => project.screenshot),
+    "sculpture.js",
+    "assets/social.png",
     ...highlights.map(item => item.certificate),
     ...highlights.map(item => item.logo).filter(path => path?.startsWith('assets/'))
   ];
@@ -49,6 +52,7 @@ test('résumé links match the selected projects and contact details', () => {
   assert.ok(pdf.startsWith('%PDF-1.4'));
   const links = [
     profile.email && 'mailto:' + profile.email,
+    profile.site,
     profile.github,
     profile.linkedin,
     ...selected.flatMap(({ repo, demo, video }) => [repo, demo, video])
@@ -98,4 +102,62 @@ test('the Vercel build refreshes the snapshot before serving the site', () => {
   const config = JSON.parse(read('vercel.json'));
   assert.equal(config.buildCommand, 'node sync-content.mjs');
   assert.equal(config.outputDirectory, '.');
+});
+
+test('the social card, sitemap, and Person metadata use the same public origin', () => {
+  const card = new URL('assets/social.png', profile.site).href;
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(html.includes('property="og:image" content="' + card + '"'));
+  assert.ok(html.includes('name="twitter:image" content="' + card + '"'));
+  assert.ok(read('robots.txt').includes(new URL('sitemap.xml', profile.site).href));
+  assert.ok(read('sitemap.xml').includes('<loc>' + profile.site + '</loc>'));
+  assert.ok(html.includes('"@type":"Person"'));
+});
+
+test('the static mesh appears before the interactive code is requested', () => {
+  assert.ok(html.includes('assets/mesh.webp'));
+  assert.ok(!html.includes('src="sculpture.js"'));
+});
+
+test('case study galleries have captions, alt text and local assets', () => {
+  for (const p of projects.filter(p => p.gallery)) {
+    assert.ok(p.gallery.length);
+    for (const slide of p.gallery) {
+      assert.ok(slide.label && slide.alt && slide.caption);
+      assert.ok(existsSync(new URL(slide.image, root)));
+    }
+  }
+});
+
+test('the project links also appear in the static page and metadata', () => {
+  for (const p of projects.filter(p => p.demo && featuredItems(projects).includes(p))) {
+    assert.ok(html.includes('href="' + p.demo + '"'));
+    assert.ok(html.includes('"url":"' + p.demo + '"'));
+  }
+});
+
+test('normal text and input outlines meet contrast targets in both palettes', () => {
+  const css = read('style.css');
+  const light = css.indexOf('html[data-theme=light] {');
+  for (const palette of [css.slice(0, light), css.slice(light)]) {
+    const luminance = name => {
+      const hex = palette.match(new RegExp('--' + name + ': #([a-f0-9]{6})'))[1];
+      const [r, g, b] = hex.match(/../g).map(pair => parseInt(pair, 16) / 255)
+        .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return .2126 * r + .7152 * g + .0722 * b + .05;
+    };
+    for (const bg of ['bg', 'surface', 'field']) {
+      for (const fg of ['ink', 'sub', 'fine', 'control']) {
+        const ratio = luminance(fg) / luminance(bg);
+        assert.ok(Math.max(ratio, 1 / ratio) >= (fg === 'control' ? 3 : 4.5), fg + ' on ' + bg);
+      }
+    }
+  }
+});
+
+test('mobile rotation follows the reduced-motion setting', () => {
+  const boot = read('portfolio.js');
+  assert.ok(boot.includes("let wantsMotion = !preference.matches;"));
+  assert.ok(boot.includes("prefers-reduced-motion: reduce"));
+  assert.ok(read('sculpture.js').includes('if (on && visible && !drag) rotation.play()'));
 });

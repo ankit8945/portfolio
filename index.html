@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ankit Kumar — Software Developer</title>
-  <meta name="description" content="Ankit Kumar is a software developer and B.Tech computer science student based in Kolkata, India. Explore web projects, technical skills and hackathon work.">
+  <title>Ankit Kumar — Computer Science Student</title>
+  <meta name="description" content="Ankit Kumar is a B.Tech computer science student in Kolkata, India. Explore hackathon projects, case studies and contact details for software engineering internships.">
   <meta name="theme-color" content="#080a0b">
   <link rel="preload" as="font" href="assets/geist-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/mesh.webp" fetchpriority="high">
   <link rel="preload" as="font" href="assets/geist-mono-latin.woff2" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <script>
     const profile = {
       name: "Ankit Kumar",
       site: "https://ankit8945.vercel.app/",
-      role: "Software Developer",
-      focus: "Building full-stack projects",
-      intro: "I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.",
+      role: "Computer Science Student",
+      focus: "Open to internships",
+      intro: "I turn ideas into full-stack prototypes with my team using React, TypeScript and Node.js. I’m learning data structures and algorithms in C++.",
       location: "Kolkata, India",
       email: "dev.ankit8945@gmail.com",
       github: "https://github.com/ankit8945",
       linkedin: "https://www.linkedin.com/in/ankitkumar8945",
-      about: "I’m interested in how interfaces help people make decisions. With AARAMBH, that meant showing local stories alongside a map. With Gmail AI Sorter, it meant helping readers spot which messages to open first.",
-      learning: "I’m currently studying data structures and algorithms in C++ and learning how to build APIs with Node.js and Express.",
+      about: "I’m Ankit, a second-year computer science student in Kolkata interested in full-stack web development.",
+      learning: "At hackathons, my teammates and I built AARAMBH to connect places with India’s living traditions and Gmail AI Sorter to group emails by topic. I helped choose features, shape the interfaces and test both prototypes.",
+      goal: "I’m practising data structures and algorithms in C++ and looking for a web development internship where I can build features, get feedback on my code and learn how a team ships software.",
       stage: "Second year",
       degree: "B.Tech in Computer Science and Engineering",
       college: "Netaji Subhash Engineering College, Kolkata",
-      contact: "Have a project in mind or an internship opportunity? I’d love to hear from you.",
+      contact: "Have an internship opening or a question about a project? Send me a message or get in touch directly.",
       resume: ""
     };
 
@@ -34,46 +37,116 @@
         name: "AARAMBH",
         featured: true,
         showInResume: true,
-        category: "Heritage & travel",
+        category: "Smart India Hackathon 2026",
         image: "assets/aarambh.webp",
-        summary: "An interactive travel map that connects Indian destinations with local stories, food and crafts.",
-        decision: "Source transparency",
-        resumeSummary: "Built a heritage discovery prototype with a team. Combined place search, Leaflet maps and weather forecasts to help travellers plan routes around local heritage.",
-        challenge: "A traveller can find a monument on a map and still miss the craft traditions, food and local stories around it.",
-        approach: "Our team built a prototype that starts with a place search. Travellers can explore nearby heritage on a Leaflet map, check the weather and plan an itinerary without switching between apps.",
-        detail: "The design distinguishes community contributions from verified information so readers can see where a story comes from.",
-        stack: "React, TypeScript, Leaflet, Node.js, Open-Meteo",
+        title: "India’s Living Memory Layer",
+        summary: "Explore India’s living heritage through local stories, food and crafts connected to the places they come from.",
+        outcome: "Selected in the SIH 2026 college round. Next-round result pending.",
+        role: "I worked with my team to define AARAMBH’s core features and shape the user experience. One key decision was to connect historical places with local traditions, food and crafts through a Cultural Memory Graph.",
+        process: "I used AI tools for code generation and debugging. I tested the prototype, identified issues and refined the experience over several iterations.",
+        challenge: "A map can tell visitors where a monument is. Finding the traditions, crafts and stories that surround it often takes several separate searches.",
+        approach: "Start with a place, follow its cultural connections and explore a walking trail. Visitors can also submit a memory for review.",
+        galleryNote: "SIH prototype views with sample content. The chat shows a draft question.",
+        gallery: [
+          {
+            label: "Trail map",
+            image: "assets/aarambh-trail.webp",
+            alt: "AARAMBH Memory Trails with stops beside a Leaflet map centred on Assi Ghat in Varanasi.",
+            caption: "Choose a stop on the Varanasi trail to locate it on the map."
+          },
+          {
+            label: "Graph",
+            image: "assets/aarambh-graph.webp",
+            alt: "Sample Cultural Memory Graph connecting Varanasi with silk weaving, local food and festivals.",
+            caption: "Follow connections from Varanasi to crafts, traditions and food."
+          },
+          {
+            label: "Chat",
+            image: "assets/aarambh-chat.webp",
+            alt: "Talk to the Past with an AI resident persona and an example question about silk weaving.",
+            caption: "Choose a perspective and ask a question about a place."
+          },
+          {
+            label: "Contribute",
+            image: "assets/aarambh-story.webp",
+            alt: "Save This Memory form showing the story type, title, place and memory fields.",
+            caption: "Add a community story and the place it belongs to."
+          }
+        ],
+        features: [
+          "The Cultural Memory Graph links places with food, crafts and traditions.",
+          "Talk to the Past offers AI perspectives such as a resident or artisan.",
+          "Curated trails show stops on a map. Community stories enter a review queue."
+        ],
+        detail: "How should a personal memory appear alongside historical information? The prototype marks new stories as pending so they can be reviewed before readers treat them as verified.",
+        limits: "Weather and crowd reports are separate from the curated routes. The server saves prototype data in a JSON file.",
+        next: "Check how crowd and weather information could guide trail choices. Verify artisan contact details before enabling direct outreach.",
+        lesson: "A visitor needs to know who told a story and whether anyone has reviewed it.",
+        stack: "React, TypeScript, Leaflet, Node.js, Express, Gemini API, Tailwind CSS, Vite, Open-Meteo, Nominatim",
+        resumeSummary: "Helped define the Cultural Memory Graph experience and tested an AI-generated team prototype connecting places with traditions. Selected in the SIH college round.",
         repo: "https://github.com/ankit8945/Aarambh-Discover--India",
         video: "https://youtu.be/4D9boOYaTxk",
-        demo: "https://aarambhdiscoverindia.web.app"
+        demo: "https://aarambh-discover-india.onrender.com/"
       },
       {
         name: "Gmail AI Sorter",
         featured: true,
         showInResume: true,
-        category: "AI & productivity",
+        category: "What The Hack · Team Hexa",
         image: "assets/sorter.webp",
-        summary: "A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.",
-        decision: "Read-only access",
-        resumeSummary: "Worked with Team Hexa to connect Gmail through Google OAuth, classify messages with Gemini and display filters and category counts in a React dashboard.",
-        challenge: "Application updates and deadlines can get buried between newsletters and routine notifications.",
-        approach: "I worked with Team Hexa on an inbox dashboard for What The Hack. Users connect Gmail through Google OAuth. The server fetches messages through the Gmail API and uses Gemini to categorise them.",
-        detail: "Users can filter messages and see category counts in the React dashboard. Read-only permissions let them try these views without changing the original inbox.",
-        stack: "React, Express, Gmail API, Gemini, OAuth 2.0",
+        title: "Finding the emails that need attention",
+        summary: "Group Gmail messages by topic using personal keyword rules and Gemini, with filters to find important emails.",
+        outcome: "Team Hexa’s prototype for What The Hack.",
+        role: "I worked with Team Hexa on the inbox dashboard. I helped choose its features and layout, then tested how the prototype behaved and refined the interface.",
+        process: "I used AI tools to generate the code and help debug issues during testing.",
+        challenge: "An internship update can get buried between newsletters and sale announcements. The same message may matter to one reader and be routine for another.",
+        approach: "Connect Gmail with read-only access and choose how many messages to analyse. The dashboard groups them by topic and links back to the original emails.",
+        galleryNote: "Dashboard screenshots use sample messages and counts. No personal inbox data is shown.",
+        gallery: [
+          {
+            label: "Dashboard",
+            image: "assets/sorter-dashboard.webp",
+            alt: "Gmail AI Sorter dashboard showing sample category charts and a keyword field.",
+            caption: "Compare category counts and add a keyword for a personal category."
+          },
+          {
+            label: "Filters",
+            image: "assets/sorter-filter.webp",
+            alt: "Jobs filter selected with three fictional internship emails in the sample inbox.",
+            caption: "Select Jobs to see only the matching sample messages."
+          },
+          {
+            label: "Sign-in",
+            image: "assets/sorter-screen.webp",
+            alt: "Gmail AI Sorter landing page with the Connect Gmail action.",
+            caption: "Start with Google sign-in to request read-only Gmail access."
+          }
+        ],
+        features: [
+          "Choose how many recent messages to analyse.",
+          "Add a keyword to create a personal category.",
+          "Filter the results without moving messages in Gmail."
+        ],
+        detail: "A model’s choice can conflict with a reader’s own rule. The classifier applies personal keywords first, then existing category rules. Only unmatched messages go to Gemini.",
+        limits: "Google sign-in is required. For unmatched messages the server sends the subject and snippet to Gemini. The dashboard does not change the Gmail inbox.",
+        next: "Show which rule assigned each category and test how the sorter handles overlapping keywords using sample messages.",
+        lesson: "Checking a person’s rules first makes the result easier to predict and avoids unnecessary model calls.",
+        stack: "React, JavaScript, Node.js, Express, REST APIs, Gmail API, Google OAuth, Gemini API, Vite, Chart.js",
+        resumeSummary: "Worked with Team Hexa on an AI-generated inbox dashboard. Helped shape and test a workflow for grouping Gmail messages with keyword rules and Gemini.",
         repo: "https://github.com/ankit8945/Gmail-AI-Sorter",
-        video: "",
+        video: "https://drive.google.com/file/d/19O9uH99afCTn1Xb-riptYQ5rAMRnOEfq/view?usp=drivesdk",
         demo: "https://gmail-ai-sorter-orpin.vercel.app"
       },
     ];
 
     const skills = [
-      { title: "Languages", items: "C, C++, TypeScript, Python" },
-      { title: "Frontend", items: "React, HTML, CSS, Tailwind CSS, Vite" },
-      { title: "Backend & APIs", items: "Node.js, Express, REST APIs, Google OAuth, Gemini API" },
-      { title: "Tools & platforms", items: "Git, GitHub, VS Code, Vercel, Firebase" },
+      { title: "Coursework", items: "C, C++, Python" },
+      { title: "Web projects", items: "HTML, CSS, JavaScript, TypeScript" },
+      { title: "Tools", items: "Git, GitHub, Vercel", repo: "https://github.com/ankit8945/portfolio" }
     ];
 
-    const learningNow = ["JavaScript", "DSA in C++", "Building APIs"];
+    const learningNow = ["DSA in C++", "Building APIs"];
+
 
     const highlights = [
       {
@@ -88,7 +161,7 @@
       {
         year: "2026",
         title: "GDG On Campus NSEC",
-        detail: "Top 30 selection",
+        detail: "Selected among the top 30 at my college’s Google Developer Groups chapter.",
         logo: "gdg",
         certificate: "",
         featured: true,
@@ -97,7 +170,7 @@
       {
         year: "2026",
         title: "What The Hack",
-        detail: "Built Gmail AI Sorter with Team Hexa",
+        detail: "Participated with Team Hexa on Gmail AI Sorter, a prototype for grouping emails.",
         logo: "wth",
         certificate: "",
         featured: true,
@@ -106,7 +179,7 @@
       {
         year: "2026",
         title: "Algothon",
-        detail: "Participant at NSEC",
+        detail: "Participated in Algothon ’26 at Netaji Subhash Engineering College.",
         logo: "algothon",
         certificate: "",
         featured: true,
@@ -136,12 +209,19 @@
   <link rel="canonical" href="https://ankit8945.vercel.app/">
   <meta property="og:url" content="https://ankit8945.vercel.app/">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Ankit Kumar — Software Developer">
-  <meta property="og:description" content="Ankit Kumar is a software developer and B.Tech computer science student based in Kolkata, India. Explore web projects, technical skills and hackathon work.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ankit Kumar — Software Developer">
-  <meta name="twitter:description" content="Ankit Kumar is a software developer and B.Tech computer science student based in Kolkata, India. Explore web projects, technical skills and hackathon work.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ankit8945.vercel.app/","mainEntity":{"@type":"Person","name":"Ankit Kumar","url":"https://ankit8945.vercel.app/","description":"I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.","sameAs":["https://github.com/ankit8945","https://www.linkedin.com/in/ankitkumar8945"]},"hasPart":[{"@type":"SoftwareSourceCode","name":"AARAMBH","description":"An interactive travel map that connects Indian destinations with local stories, food and crafts.","codeRepository":"https://github.com/ankit8945/Aarambh-Discover--India","url":"https://aarambhdiscoverindia.web.app"},{"@type":"SoftwareSourceCode","name":"Gmail AI Sorter","description":"A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.","codeRepository":"https://github.com/ankit8945/Gmail-AI-Sorter","url":"https://gmail-ai-sorter-orpin.vercel.app"}]}</script>
+  <meta property="og:title" content="Ankit Kumar — Computer Science Student">
+  <meta property="og:description" content="Ankit Kumar is a B.Tech computer science student in Kolkata, India. Explore hackathon projects, case studies and contact details for software engineering internships.">
+  <meta property="og:image" content="https://ankit8945.vercel.app/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Ankit Kumar · Computer Science Student · Kolkata, India">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ankit8945.vercel.app/assets/social.png">
+  <meta name="twitter:image:alt" content="Ankit Kumar · Computer Science Student · Kolkata, India">
+  <meta name="twitter:title" content="Ankit Kumar — Computer Science Student">
+  <meta name="twitter:description" content="Ankit Kumar is a B.Tech computer science student in Kolkata, India. Explore hackathon projects, case studies and contact details for software engineering internships.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ankit8945.vercel.app/","mainEntity":{"@type":"Person","name":"Ankit Kumar","image":"https://ankit8945.vercel.app/assets/ankit.webp","affiliation":{"@type":"CollegeOrUniversity","name":"Netaji Subhash Engineering College, Kolkata"},"url":"https://ankit8945.vercel.app/","description":"I turn ideas into full-stack prototypes with my team using React, TypeScript and Node.js. I’m learning data structures and algorithms in C++.","sameAs":["https://github.com/ankit8945","https://www.linkedin.com/in/ankitkumar8945"]},"hasPart":[{"@type":"SoftwareSourceCode","name":"AARAMBH","description":"Explore India’s living heritage through local stories, food and crafts connected to the places they come from.","codeRepository":"https://github.com/ankit8945/Aarambh-Discover--India","url":"https://aarambh-discover-india.onrender.com/"},{"@type":"SoftwareSourceCode","name":"Gmail AI Sorter","description":"Group Gmail messages by topic using personal keyword rules and Gemini, with filters to find important emails.","codeRepository":"https://github.com/ankit8945/Gmail-AI-Sorter","url":"https://gmail-ai-sorter-orpin.vercel.app"}]}</script>
   <!-- end discovery -->
 </head>
 <body>
@@ -185,10 +265,10 @@
     <section id="home" class="hero">
       <div class="wrap hero-grid">
         <div class="intro">
-          <div class="status"><i aria-hidden="true"></i><span data-field="focus">Building full-stack projects</span></div>
+          <div class="status"><i aria-hidden="true"></i><span data-field="focus">Open to internships</span></div>
           <h1><span data-field="name">Ankit Kumar</span><span class="period">.</span></h1>
-          <div class="role"><span class="prompt" aria-hidden="true">&gt;</span><span data-field="role">Software Developer</span><span class="cursor" aria-hidden="true"></span></div>
-          <p data-field="intro">I build web apps with React, TypeScript and Node.js. I like turning complex tasks into simple, intuitive interfaces.</p>
+          <div class="role"><span class="prompt" aria-hidden="true">&gt;</span><span data-field="role">Computer Science Student</span><span class="cursor" aria-hidden="true"></span></div>
+          <p data-field="intro">I turn ideas into full-stack prototypes with my team using React, TypeScript and Node.js. I’m learning data structures and algorithms in C++.</p>
           <div class="ctas">
             <a class="btn primary" href="#projects"><span data-icon="folder"></span>View Projects</a>
             <button class="btn" id="resume" aria-haspopup="dialog"><span data-icon="file"></span>Resume</button>
@@ -201,10 +281,11 @@
             <span class="location"><span data-icon="pin"></span><span data-field="location">Kolkata, India</span></span>
           </div>
         </div>
-        <div class="visual" aria-label="Interactive wireframe sculpture">
+        <div class="visual">
           <div class="grid"></div>
           <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
           <div class="mesh-stage" role="group" tabindex="0" aria-label="Trefoil mesh. Drag or use arrow keys to rotate. Press space to pause.">
+            <img class="mesh-poster" src="assets/mesh.webp" width="432" height="432" alt="" decoding="async" fetchpriority="high">
             <canvas id="knot" width="900" height="840" aria-hidden="true"></canvas>
           </div>
           <div class="motion-label"><span data-icon="rotate"></span><span>Drag to rotate</span></div>
@@ -217,32 +298,40 @@
       <div class="section-head">
         <h2>Featured Projects</h2>
         <span class="line"></span>
-        <a class="text-link more" data-link="github" data-repos="1" href="https://github.com/ankit8945?tab=repositories"><span data-icon="github"></span>All repositories</a>
+        <a class="text-link more" data-link="github" data-repos="1" aria-label="All repositories on GitHub" href="https://github.com/ankit8945?tab=repositories"><span data-icon="github"></span>All repositories</a>
       </div>
       <div id="cards"><!-- snapshot -->
-        <article class="card"><div class="card-info"><h3>AARAMBH</h3><p>An interactive travel map that connects Indian destinations with local stories, food and crafts.</p><div class="links"><a href="https://github.com/ankit8945/Aarambh-Discover--India">Source code</a><a href="https://aarambhdiscoverindia.web.app">Visit site</a><a href="https://youtu.be/4D9boOYaTxk">Demo video</a></div></div></article>
-        <article class="card"><div class="card-info"><h3>Gmail AI Sorter</h3><p>A dashboard that uses Gemini to sort Gmail messages into categories and surface important mail.</p><div class="links"><a href="https://github.com/ankit8945/Gmail-AI-Sorter">Source code</a><a href="https://gmail-ai-sorter-orpin.vercel.app">Visit site</a></div></div></article>
+        <article class="card"><div class="card-info"><h3>AARAMBH</h3><p>Explore India’s living heritage through local stories, food and crafts connected to the places they come from.</p><div class="links"><a href="https://github.com/ankit8945/Aarambh-Discover--India">Source code</a><a href="https://aarambh-discover-india.onrender.com/">Visit site</a><a href="https://youtu.be/4D9boOYaTxk">Demo video</a></div></div></article>
+        <article class="card"><div class="card-info"><h3>Gmail AI Sorter</h3><p>Group Gmail messages by topic using personal keyword rules and Gemini, with filters to find important emails.</p><div class="links"><a href="https://github.com/ankit8945/Gmail-AI-Sorter">Source code</a><a href="https://gmail-ai-sorter-orpin.vercel.app">Visit site</a><a href="https://drive.google.com/file/d/19O9uH99afCTn1Xb-riptYQ5rAMRnOEfq/view?usp=drivesdk">Demo video</a></div></div></article>
       <!-- end snapshot --></div>
       <button type="button" class="btn archive-btn" id="all-projects" aria-haspopup="dialog" hidden>View All Projects <span data-icon="arrow"></span></button>
     </section>
     <section id="skills" class="wrap block">
-      <div class="section-head"><h2>Technical Skills</h2><span class="line"></span></div>
+      <div class="section-head"><h2>Skills & Tools</h2><span class="line"></span></div>
       <div id="skill-list"><!-- snapshot -->
-        <div class="skill"><h3>Languages</h3><p>C, C++, TypeScript, Python</p></div>
-        <div class="skill"><h3>Frontend</h3><p>React, HTML, CSS, Tailwind CSS, Vite</p></div>
-        <div class="skill"><h3>Backend &amp; APIs</h3><p>Node.js, Express, REST APIs, Google OAuth, Gemini API</p></div>
-        <div class="skill"><h3>Tools &amp; platforms</h3><p>Git, GitHub, VS Code, Vercel, Firebase</p></div>
+        <div class="skill"><h3>Coursework</h3><p>C, C++, Python</p></div>
+        <div class="skill"><h3>Web projects</h3><p>HTML, CSS, JavaScript, TypeScript</p></div>
+        <div class="skill"><h3>Tools</h3><p>Git, GitHub, Vercel</p></div>
       <!-- end snapshot --></div>
+      <div id="project-tools"></div>
       <div id="learning-now"><!-- snapshot -->
-        <h3>Currently Learning</h3><p>JavaScript, DSA in C++, Building APIs</p>
+        <h3>Currently Learning</h3><p>DSA in C++, Building APIs</p>
       <!-- end snapshot --></div>
     </section>
     <section id="about" class="wrap block">
       <div class="section-head"><h2>About Me</h2><span class="line"></span></div>
       <div class="columns">
-        <div>
-          <p data-field="about">I’m interested in how interfaces help people make decisions. With AARAMBH, that meant showing local stories alongside a map. With Gmail AI Sorter, it meant helping readers spot which messages to open first.</p>
-          <p data-field="learning">I’m currently studying data structures and algorithms in C++ and learning how to build APIs with Node.js and Express.</p>
+        <div class="bio">
+          <div class="portrait-row">
+            <div class="portrait-frame">
+              <img class="portrait" src="assets/ankit.webp" width="1024" height="1210" alt="Ankit Kumar" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <p data-field="about">I’m Ankit, a second-year computer science student in Kolkata interested in full-stack web development.</p>
+              <p data-field="learning">At hackathons, my teammates and I built AARAMBH to connect places with India’s living traditions and Gmail AI Sorter to group emails by topic. I helped choose features, shape the interfaces and test both prototypes.</p>
+            </div>
+          </div>
+          <p class="goal" data-field="goal">I’m practising data structures and algorithms in C++ and looking for a web development internship where I can build features, get feedback on my code and learn how a team ships software.</p>
           <div class="education">
             <h3><span data-icon="cap"></span>Education</h3>
             <strong data-field="degree">B.Tech in Computer Science and Engineering</strong>
@@ -253,9 +342,9 @@
           <h3><span data-icon="award"></span>Achievements & events</h3>
           <ul id="highlights"><!-- snapshot -->
             <li><time>2026</time><div class="event-info"><strong>Smart India Hackathon (SIH)</strong><small>AARAMBH was selected in the college round. The next-round result is pending.</small></div></li>
-            <li><time>2026</time><div class="event-info"><strong>GDG On Campus NSEC</strong><small>Top 30 selection</small></div></li>
-            <li><time>2026</time><div class="event-info"><strong>What The Hack</strong><small>Built Gmail AI Sorter with Team Hexa</small></div></li>
-            <li><time>2026</time><div class="event-info"><strong>Algothon</strong><small>Participant at NSEC</small></div></li>
+            <li><time>2026</time><div class="event-info"><strong>GDG On Campus NSEC</strong><small>Selected among the top 30 at my college’s Google Developer Groups chapter.</small></div></li>
+            <li><time>2026</time><div class="event-info"><strong>What The Hack</strong><small>Participated with Team Hexa on Gmail AI Sorter, a prototype for grouping emails.</small></div></li>
+            <li><time>2026</time><div class="event-info"><strong>Algothon</strong><small>Participated in Algothon ’26 at Netaji Subhash Engineering College.</small></div></li>
           <!-- end snapshot --></ul>
           <button type="button" class="btn archive-btn" id="all-highlights" aria-haspopup="dialog" hidden>View All Achievements <span data-icon="arrow"></span></button>
         </div>
@@ -265,17 +354,20 @@
     <section id="contact" class="block wrap">
       <div class="section-head"><h2>Contact Me</h2><span class="line"></span></div>
       <div class="contact-body">
-        <div>
-          <p data-field="contact">Have a project in mind or an internship opportunity? I’d love to hear from you.</p>
+        <div class="reach">
+          <div class="status"><i aria-hidden="true"></i><span data-field="focus">Open to internships</span></div>
+          <h3>Let’s talk<span class="period">.</span></h3>
+          <p data-field="contact">Have an internship opening or a question about a project? Send me a message or get in touch directly.</p>
           <div class="email-line">
-            <a data-link="email" data-field="email" href="mailto:dev.ankit8945@gmail.com">dev.ankit8945@gmail.com</a>
-            <button class="round copy" title="Copy email address" aria-label="Copy email address" data-icon="copy"></button>
+            <a data-link="email" href="mailto:dev.ankit8945@gmail.com"><span data-icon="mail"></span><span data-field="email">dev.ankit8945@gmail.com</span></a>
+            <button type="button" class="round copy" title="Copy email address" aria-label="Copy email address" data-icon="copy"></button>
           </div>
           <div id="copy-result" role="status"></div>
-          <div class="ctas">
-            <a class="btn" data-link="linkedin" href="https://www.linkedin.com/in/ankitkumar8945"><span data-icon="linkedin"></span>LinkedIn</a>
-            <a class="btn" data-link="github" href="https://github.com/ankit8945"><span data-icon="github"></span>GitHub</a>
+          <div class="direct">
+            <a data-link="linkedin" href="https://www.linkedin.com/in/ankitkumar8945"><span data-icon="linkedin"></span>LinkedIn<span data-icon="external"></span></a>
+            <a data-link="github" href="https://github.com/ankit8945"><span data-icon="github"></span>GitHub<span data-icon="external"></span></a>
           </div>
+          <div class="location"><span data-icon="pin"></span><span data-field="location">Kolkata, India</span></div>
         </div>
         <form id="contact-form" method="post" action="https://formsubmit.co/dev.ankit8945@gmail.com">
           <div class="form-pair">
@@ -289,13 +381,13 @@
           <label>Subject
             <input name="subject" placeholder="What’s this about?" maxlength="120" required>
           </label>
-          <label>Message
-            <textarea name="message" placeholder="Tell me a little more…" rows="5" maxlength="3000" required></textarea>
+          <label><span class="message-label">Message <small id="message-count" aria-hidden="true">0 / 3000</small></span>
+            <textarea name="message" placeholder="Tell me a little more…" rows="4" maxlength="3000" required></textarea>
           </label>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <div class="form-actions">
-            <button class="btn primary" type="submit"><span data-icon="send"></span><span>Send Message</span></button>
-            <small>Via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a></small>
+            <button class="btn primary" type="submit"><span data-icon="send"></span><span id="send-label">Send Message</span></button>
+            <small>Delivered via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a></small>
           </div>
           <p id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -316,9 +408,9 @@
     </div>
     <div id="modal-body"></div>
   </dialog>
-  <script src="resume.js"></script>
-  <script src="assets/marks.js"></script>
-  <script src="portfolio.js"></script>
-  <script src="sculpture.js" defer></script>
+  <script src="resume.js" defer></script>
+  <script src="assets/marks.js" defer></script>
+  <script src="portfolio.js" defer></script>
+
 </body>
 </html>

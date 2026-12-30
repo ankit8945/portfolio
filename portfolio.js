@@ -1,6 +1,8 @@
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const icons = {
+  user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+  external: '<path d="M5 19 19 5M6 5h13v13"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
   send: '<path d="m3 10 18-7-7 18-3-8-8-3ZM11 13 21 3"/>',
@@ -43,13 +45,16 @@ function esc(t = '') {
 const external = ' target="_blank" rel="noopener noreferrer"';
 const web = url => /^https?:\/\//i.test(url || '');
 const ref = (url, label) => web(url) ? '<a href="' + esc(url) + '"' + external + '>' + label + '</a>' : '';
-const tags = p => '<div class="tags">' + (p.stack || '').split(',').filter(Boolean).map(v => '<span>' +
-  esc(v.trim()) + '</span>').join('') + '</div>';
+function tags(project) {
+  const labels = (project.stack || '').split(',').filter(Boolean).slice(0, 4);
+  return '<div class="tags">' + labels.map(label =>
+    '<span>' + esc(label.trim()) + '</span>').join('') + '</div>';
+}
 
 function actions(p, detail = false) {
-  return '<div class="links">' + (detail ? '' : '<button class="about-btn" data-about>About Project</button>') +
-    ref(p.repo, icon('github') + 'Source Code') + ref(p.video, icon('video') + 'Demo Video') + ref(p.demo, icon('globe') +
-    'Visit Site') + '</div>';
+  return '<div class="links">' + (detail ? '' : '<button class="about-btn" data-about>Case study ' + icon('arrow') + '</button>') +
+    ref(p.repo, icon('github') + 'Code') + ref(p.video, icon('video') + 'Demo video') + ref(p.demo, icon('globe') +
+    'Visit site') + '</div>';
 }
 
 $$('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
@@ -78,6 +83,7 @@ function openDialog(title, body, type = 'project') {
   $('#modal-type').textContent = title;
   $('#archive-back').hidden = true;
   modalBody.innerHTML = body;
+  if (dialog.open) $('.close').focus({ preventScroll: true });
   $('#print').hidden = type !== 'resume';
   $('#download').hidden = type !== 'resume';
   if (!dialog.open) dialog.showModal();
@@ -101,16 +107,125 @@ function cover(p, detail = false) {
     img + '<span class="cover-caption">' + text + '</span></button></h3>';
 }
 
-function openProject(p) {
-  const section = (label, body, key) => body ? '<section class="case-row"><h3>' + icon(key) + esc(label) +
-    '</h3><p>' + esc(body) + '</p></section>' : '';
-  const intro = '<div class="case-intro"><p>' + esc(p.summary) + '</p>' + tags(p) + '</div>';
-  const content = section('The problem', p.challenge, 'screen') + section('How it works', p.approach, 'code') +
-    section(p.decision || 'Design choice', p.detail, 'tools');
-  openDialog('Project overview', cover(p, true) + '<div class="case-content">' + intro + content + '</div>' + actions(p, true));
+// Only the selected full-size screenshot is loaded. Arrow keys change the view.
+function connectGallery(project, slides) {
+  const gallery = modalBody.querySelector('.case-gallery');
+  if (!gallery) return;
+  const photo = gallery.querySelector('img');
+  const enlarge = gallery.querySelector('.gallery-photo');
+  const caption = gallery.querySelector('figcaption');
+  const tabs = [...gallery.querySelectorAll('[data-slide]')];
+  let current = 0;
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    const slide = slides[current];
+    const path = window.artwork?.[slide.image] || slide.image;
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === current)));
+    photo.alt = slide.alt || slide.label;
+    photo.src = path;
+    enlarge.setAttribute('aria-label', 'Enlarge ' + slide.label + ' screenshot');
+    caption.textContent = (current + 1) + ' / ' + slides.length + ' · ' + slide.caption;
+  }
+
+  for (const [i, tab] of tabs.entries()) {
+    tab.onclick = () => show(i);
+  }
+  gallery.onkeydown = event => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const move = event.key === 'ArrowRight' ? 1 : -1;
+    show(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : current + move);
+    tabs[current].focus({ preventScroll: true });
+  };
+  enlarge.onclick = () => {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'image-viewer';
+    viewer.setAttribute('aria-label', project.name + ' screenshot');
+    viewer.innerHTML = '<div class="viewer-top"><strong></strong><button type="button" class="zoom">Zoom in</button>' +
+      '<button class="round dismiss" aria-label="Close screenshot">' + icon('close') + '</button></div>' +
+      '<div class="zoom-area" tabindex="0"></div><p></p>';
+    viewer.querySelector('strong').textContent = slides[current].label;
+    viewer.querySelector('p').textContent = slides[current].caption;
+    const area = viewer.querySelector('.zoom-area');
+    const copy = photo.cloneNode();
+    copy.loading = 'eager';
+    area.append(copy);
+    const zoom = viewer.querySelector('.zoom');
+    zoom.onclick = () => {
+      const full = area.classList.toggle('full-size');
+      zoom.textContent = full ? 'Fit image' : 'Zoom in';
+      if (full) area.focus();
+    };
+    copy.onclick = () => zoom.click();
+    viewer.querySelector('.dismiss').onclick = () => viewer.close();
+    viewer.onclick = event => {
+      if (event.target === viewer) viewer.close();
+    };
+    viewer.onclose = () => {
+      viewer.remove();
+      enlarge.focus({ preventScroll: true });
+    };
+    document.body.append(viewer);
+    viewer.showModal();
+  };
+  show(0);
 }
+
+function galleryMarkup(slides, note) {
+  if (!slides.length) return '';
+  const tabs = slides.map((slide, index) =>
+    '<button type="button" data-slide="' + index + '">' + esc(slide.label) + '</button>'
+  ).join('');
+  return '<figure class="case-gallery" aria-label="Project screenshots">' +
+    '<div class="gallery-choices" role="group" aria-label="Select a screenshot">' + tabs + '</div>' +
+    '<button class="gallery-photo" type="button" aria-haspopup="dialog">' +
+    '<img loading="lazy" decoding="async" width="1280" height="784" alt="">' +
+    '<span>' + icon('external') + ' Expand</span></button>' +
+    '<figcaption aria-live="polite"></figcaption>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</figure>';
+}
+
+function openProject(p) {
+  function section(label, text, symbol, note) {
+    if (!text) return '';
+    return '<section class="case-row"><h3>' + icon(symbol) + esc(label) +
+      '</h3><div><p>' + esc(text) + '</p>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</div></section>';
+  }
+  const tech = (p.stack || '').split(',').map(item => item.trim()).filter(Boolean);
+  const intro = '<div class="case-intro"><p>' + esc(p.title || p.summary) + '</p>' +
+    (p.outcome ? '<small>' + esc(p.outcome) + '</small>' : '') + '</div>';
+  const features = p.features?.length
+    ? '<section class="case-row"><h3>' + icon('tools') + 'Key features</h3><ul>' +
+      p.features.map(feature => '<li>' + esc(feature) + '</li>').join('') + '</ul></section>'
+    : '';
+  const slides = p.gallery?.length ? p.gallery : p.screenshot ? [{
+    image: p.screenshot, label: 'Preview', alt: p.screenshotAlt, caption: p.screenshotAlt || p.name
+  }] : [];
+  const content = [
+    intro,
+    section('The problem', p.challenge, 'screen'),
+    section('My role', p.role, 'user', p.process),
+    section('The solution', p.approach, 'code'),
+    galleryMarkup(slides, p.galleryNote),
+    features,
+    section('Challenges', p.detail, 'branches'),
+    section('Scope', p.limits, 'globe'),
+    section('Next steps', p.next, 'arrow'),
+    section('Takeaway', p.lesson, 'book'),
+    tech.length ? '<section class="case-row"><h3>' + icon('server') +
+      'Technology</h3>' + chips(tech) + '</section>' : ''
+  ];
+  openDialog('Case study', cover(p, true) + '<div class="case-content">' +
+    content.join('') + '</div>' + actions(p, true));
+  connectGallery(p, slides);
+}
+
 document.addEventListener('error', e => {
   if (e.target?.matches?.('.cover img')) e.target.remove();
+  if (e.target?.matches?.('.gallery-photo img')) {
+    const gallery = e.target.closest('figure');
+    gallery.querySelector('figcaption').textContent = 'Image unavailable. Try another view or the demo video.';
+  }
 }, true);
 
 // Featured work and the complete project list share the same project objects.
@@ -168,6 +283,8 @@ $('#all-projects').onclick = openProjectList;
 function skillIcon(label) {
   const mark = window.skillMarks?.[label];
   if (!mark) {
+    if (label === 'Open-Meteo' || label === 'Nominatim') return icon('globe');
+    if (label === 'Chart.js') return icon('tools');
     if (label === 'DSA in C++') return icon('branches');
     if (label.includes('API')) return icon('network');
     return icon('code');
@@ -185,9 +302,23 @@ function chips(labels) {
 
 $('#skill-list').innerHTML = skills.map((group, i) => {
   const items = group.items.split(',').map(item => item.trim()).filter(Boolean);
-  const symbol = ['code', 'screen', 'server', 'tools'][i] || 'code';
-  return '<div class="skill"><h3>' + icon(symbol) + esc(group.title) + '</h3>' + chips(items) + '</div>';
+  const symbol = ['code', 'screen', 'tools'][i] || 'code';
+  const evidence = group.repo ? ref(group.repo, 'Portfolio source ' + icon('external')) : '';
+  return '<div class="skill"><h3>' + icon(symbol) + esc(group.title) + '</h3>' + chips(items) + evidence + '</div>';
 }).join('');
+
+const projectTools = $('#project-tools');
+if (homeProjects.length) {
+  projectTools.innerHTML = '<h3>' + icon('folder') + 'Frontend, backend &amp; APIs by project</h3>' +
+    homeProjects.map((project, i) => {
+      const labels = (project.stack || '').split(',').map(label => label.trim()).filter(Boolean);
+      return '<div class="tool-row"><button type="button" aria-haspopup="dialog" data-tool="' + i +
+        '">' + esc(project.name) + icon('arrow') + '</button>' + chips(labels) + '</div>';
+    }).join('');
+  projectTools.querySelectorAll('[data-tool]').forEach(button => {
+    button.onclick = () => openProject(homeProjects[Number(button.dataset.tool)]);
+  });
+}
 
 $('#learning-now').innerHTML = learningNow.length
   ? '<h3>' + icon('book') + 'Currently Learning</h3>' + chips(learningNow)
@@ -243,7 +374,7 @@ $('#all-highlights').onclick = () => {
 
 
 function resumeProject(p) {
-  const links = [web(p.repo) ? ref(p.repo, 'Code') : '', web(p.demo) ? ref(p.demo, 'Visit Site') : '', web(p.video) ?
+  const links = [web(p.repo) ? ref(p.repo, 'Code') : '', web(p.demo) ? ref(p.demo, 'Visit site') : '', web(p.video) ?
     ref(p.video, 'Demo') : ''].join('');
   return '<article class="cv-project"><div class="cv-line"><h4>' + esc(p.name) + '</h4><div>' + links +
     '</div></div>' + '<p>' + esc(p.resumeSummary || p.summary) + '</p><small>' + esc(p.stack) + '</small></article>';
@@ -257,6 +388,7 @@ $('#resume').onclick = () => {
   const head = '<div class="cv-head"><h2 id="modal-title">' + esc(profile.name) + '</h2><div class="cv-subtitle">' +
     esc(profile.role) + '<span>' + esc(profile.location) + '</span></div>' + '<div class="cv-links">' + (profile.email ?
     '<a href="mailto:' + esc(profile.email) + '">' + icon('mail') + esc(profile.email) + '</a>' : '') +
+    (web(profile.site) ? ref(profile.site, icon('globe') + 'Portfolio') : '') +
     (web(profile.github) ? ref(profile.github, icon('github') + 'GitHub') : '') + (web(profile.linkedin) ?
     ref(profile.linkedin, icon('linkedin') + 'LinkedIn') : '') + '</div></div>';
   const section = (title, content) => content ? '<section><h3>' + title + '</h3>' + content + '</section>' : '';
@@ -266,7 +398,7 @@ $('#resume').onclick = () => {
   const school = '<h4>' + esc(profile.degree) + (profile.stage ? ' · ' + esc(profile.stage) : '') + '</h4><p>' +
     esc(profile.college) + '</p>';
   openDialog('Resume', '<div class="sheet">' + head + section('Projects', cvProjects.map(resumeProject).join('')) +
-    section('Technical skills', tech) + section('Education', school) + section('Achievements & events', events) +
+    section('Coursework & tools', tech) + section('Education', school) + section('Achievements & events', events) +
     '</div>', 'resume');
 };
 $('#print').onclick = () => window.print();
@@ -290,7 +422,7 @@ const lightIcon = window.artwork?.['assets/favicon-light.svg'] || 'assets/favico
 
 function themeUI() {
   const light = document.documentElement.dataset.theme === 'light';
-  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  document.querySelector('meta[name=theme-color]').content = light ? '#e4e9f5' : '#080a0b';
   favicon.href = light ? lightIcon : darkIcon;
   $('.theme').innerHTML = icon(light ? 'moon' : 'sun');
   $('.theme').setAttribute('aria-label', 'Switch to ' + (light ? 'dark' : 'light') + ' theme');
@@ -313,6 +445,7 @@ function menu(open) {
   $('.hamburger').setAttribute('aria-expanded', String(open));
   $('.hamburger').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   $('.hamburger').innerHTML = icon(open ? 'close' : 'menu');
+  if (open) $('#nav a').focus({ preventScroll: true });
 }
 
 $('.hamburger').onclick = () => menu(!$('#nav').classList.contains('open'));
@@ -325,6 +458,11 @@ document.addEventListener('keydown', e => {
     $('.hamburger').focus();
   }
 });
+
+document.addEventListener('focusin', event => {
+  if ($('#nav').classList.contains('open') && !event.target.closest('#nav,.hamburger')) menu(false);
+});
+matchMedia('(max-width:760px)').addEventListener('change', () => menu(false));
 
 const navLinks = Array.from($$('nav a,.contact-link'));
 const navSections = navLinks.map(a => $(a.hash));
@@ -372,6 +510,12 @@ $('.copy').onclick = async () => {
 
 // Submit only after a visitor explicitly sends the contact form.
 const form = $('#contact-form');
+const bodyField = form.elements.namedItem('message');
+function countMessage() {
+  $('#message-count').textContent = bodyField.value.length + ' / ' + bodyField.maxLength;
+}
+bodyField.addEventListener('input', countMessage);
+countMessage();
 const feedback = $('#form-status');
 const submit = form.querySelector('button[type=submit]');
 form.action = 'https://formsubmit.co/' + profile.email;
@@ -381,28 +525,60 @@ function reportMessage(text, state) {
   feedback.textContent = text;
 }
 
+const validation = {
+  name: 'Enter your name.',
+  email: 'Enter a valid email address, such as name@example.com.',
+  subject: 'Add a subject.',
+  message: 'Write a short message.'
+};
+form.noValidate = true;
+function validateField(field) {
+  const valid = field.value.trim() && field.validity.valid;
+  const hint = document.getElementById(field.name + '-error');
+  if (valid) {
+    field.removeAttribute('aria-invalid');
+    hint.hidden = true;
+    return true;
+  }
+  field.setAttribute('aria-invalid', 'true');
+  hint.textContent = validation[field.name];
+  hint.hidden = false;
+  return false;
+}
+for (const key of Object.keys(validation)) {
+  const field = form.elements.namedItem(key);
+  const hint = document.createElement('small');
+  hint.className = 'field-error';
+  hint.id = key + '-error';
+  hint.hidden = true;
+  field.setAttribute('aria-describedby', hint.id);
+  field.after(hint);
+  field.addEventListener('input', () => {
+    if (field.hasAttribute('aria-invalid')) validateField(field);
+    if (!submit.disabled && feedback.textContent) reportMessage('', '');
+  });
+}
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
-
   const data = new FormData(form);
   if (data.get('_honey')) return;
-  const message = {};
-  for (const field of ['name', 'email', 'subject', 'message']) {
-    const value = data.get(field).trim();
-    if (!value) {
-      form.elements.namedItem(field).focus();
-      reportMessage('Please fill in each field.', 'error');
-      return;
-    }
-    message[field] = value;
+  const invalid = Object.keys(validation).map(name => form.elements.namedItem(name))
+    .filter(field => !validateField(field));
+  if (invalid.length) {
+    reportMessage('Please check the highlighted fields.', 'error');
+    invalid[0].focus();
+    return;
   }
+  const message = {};
+  for (const name of Object.keys(validation)) message[name] = data.get(name).trim();
 
-  if (location.protocol === 'file:') {
+  if (!['http:', 'https:'].includes(location.protocol) || document.documentElement.hasAttribute('data-preview')) {
     reportMessage('Use the live site to submit this form, or reach me by email.', 'error');
     return;
   }
   message._subject = 'Portfolio · ' + message.subject;
+  $('#send-label').textContent = 'Sending…';
   submit.disabled = true;
   form.setAttribute('aria-busy', 'true');
   reportMessage('Sending…', 'pending');
@@ -424,11 +600,13 @@ form.addEventListener('submit', async event => {
       throw new Error('Submission failed');
     }
     form.reset();
-    reportMessage('Thanks! Your message was submitted.', 'success');
+    countMessage();
+    reportMessage('Thanks for reaching out! Your message was submitted.', 'success');
   } catch {
     reportMessage('Couldn’t confirm delivery. Please try again or use the email link.', 'error');
   } finally {
     clearTimeout(timer);
+    $('#send-label').textContent = 'Send Message';
     submit.disabled = false;
     form.removeAttribute('aria-busy');
   }
@@ -456,3 +634,126 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     watchMilestones.observe(row);
   }
 }
+
+// Use the original portrait, with a small perspective change on precise pointers.
+function preparePortrait() {
+  const frame = $('.portrait-frame');
+  if (!frame) return;
+  const enabled = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let nextFrame = 0;
+  let bounds;
+
+  function reset() {
+    cancelAnimationFrame(nextFrame);
+    frame.removeAttribute('style');
+    bounds = null;
+  }
+
+  frame.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    bounds ??= frame.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    cancelAnimationFrame(nextFrame);
+    nextFrame = requestAnimationFrame(() => {
+      frame.style.setProperty('--pitch', (-y * 13).toFixed(2) + 'deg');
+      frame.style.setProperty('--yaw', (x * 16).toFixed(2) + 'deg');
+    });
+  });
+  frame.addEventListener('pointerleave', reset);
+  frame.addEventListener('pointercancel', reset);
+  enabled.addEventListener('change', reset);
+  window.addEventListener('resize', reset);
+}
+preparePortrait();
+
+
+// The static poster stays visible until the first interactive frame is painted.
+function prepareSculpture() {
+  const stage = $('.mesh-stage');
+  const motion = $('.motion');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let requested = false;
+  const network = navigator.connection;
+  const constrained = network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType) ||
+    navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
+  const touch = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+  let wantsMotion = !preference.matches;
+  const script = document.createElement('script');
+
+  function updateButton() {
+    motion.innerHTML = icon(wantsMotion ? 'pause' : 'play');
+    motion.title = wantsMotion ? 'Pause rotation' : 'Start rotation';
+    motion.setAttribute('aria-label', motion.title);
+    document.documentElement.classList.toggle('paused-effects', !wantsMotion);
+  }
+
+  function requestMesh() {
+    if (requested) return;
+    requested = true;
+    stage.dataset.compact = String(touch || constrained);
+    script.src = 'sculpture.js';
+    script.onerror = () => {
+      wantsMotion = false;
+      updateButton();
+      motion.hidden = true;
+      $('.motion-label').hidden = true;
+      stage.removeAttribute('tabindex');
+      stage.setAttribute('aria-label', 'Trefoil wireframe');
+    };
+    document.head.appendChild(script);
+  }
+
+  function toggleBeforeLoad() {
+    wantsMotion = !wantsMotion;
+    updateButton();
+    requestMesh();
+  }
+
+  if (!preference.matches) {
+    stage.addEventListener('pointerenter', requestMesh, { once: true });
+  }
+  stage.addEventListener('pointerdown', requestMesh, { once: true });
+  stage.addEventListener('focus', requestMesh, { once: true });
+  motion.onclick = toggleBeforeLoad;
+  stage.onkeydown = event => {
+    if (event.key === ' ') {
+      event.preventDefault();
+      toggleBeforeLoad();
+    }
+  };
+  function preferenceChange() {
+    wantsMotion = !preference.matches;
+    updateButton();
+    if (wantsMotion) requestMesh();
+  }
+  preference.addEventListener('change', preferenceChange);
+  script.onload = () => preference.removeEventListener('change', preferenceChange);
+  updateButton();
+
+  if (touch) $('.motion-label span:last-child').textContent = 'Swipe to rotate';
+
+  function schedule() {
+    setTimeout(() => {
+      if (preference.matches || requested || !wantsMotion) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(requestMesh, { timeout: 1200 });
+      } else {
+        requestMesh();
+      }
+    }, constrained ? 1550 : touch ? 750 : 1000);
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        schedule();
+      }
+    });
+    observer.observe(stage);
+  } else {
+    schedule();
+  }
+}
+
+prepareSculpture();

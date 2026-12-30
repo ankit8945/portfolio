@@ -3,7 +3,11 @@
   const canvas = document.getElementById('knot'),
     ctx = canvas.getContext('2d'),
     toggle = document.querySelector('.motion');
-  if (!ctx) return;
+  if (!ctx) {
+    toggle.hidden = true;
+    document.querySelector('.motion-label').hidden = true;
+    return;
+  }
   const {
       PI,
       sin,
@@ -11,9 +15,9 @@
       hypot
     } = Math,
     tau = PI * 2;
-  const compact = matchMedia("(max-width:760px)").matches;
-  const rows = compact ? 232 : 304,
-    cols = compact ? 72 : 96,
+  const compact = canvas.parentElement.dataset.compact === 'true';
+  const rows = compact ? 128 : 276,
+    cols = compact ? 42 : 88,
     n = rows * cols;
   const buf = () => new Float32Array(n),
     x = buf(),
@@ -40,10 +44,12 @@
       B = cross(T, A);
     for (let j = 0; j < cols; j++) {
       const i = r * cols + j,
-        a = tau * j / cols + t * 2;
-      nx[i] = A[0] * cos(a) + B[0] * sin(a);
-      ny[i] = A[1] * cos(a) + B[1] * sin(a);
-      nz[i] = A[2] * cos(a) + B[2] * sin(a);
+        a = tau * j / cols + t * 2,
+        cosine = cos(a),
+        sine = sin(a);
+      nx[i] = A[0] * cosine + B[0] * sine;
+      ny[i] = A[1] * cosine + B[1] * sine;
+      nz[i] = A[2] * cosine + B[2] * sine;
       x[i] = center[0] + .735 * nx[i];
       y[i] = center[1] + .735 * ny[i];
       z[i] = center[2] + .735 * nz[i];
@@ -55,7 +61,7 @@
     return seed / 4294967296;
   };
   const dust = Array.from({
-    length: 620
+    length: compact ? 260 : 620
   }, () => [random() - .5, random() - .5, random(), random()]);
   const size = 150,
     depth = new Float32Array(size * size),
@@ -73,7 +79,7 @@
     w,
     h,
     dirty = true;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !document.documentElement.classList.contains('paused-effects');
 
   function paint() {
     const lightTheme = document.documentElement.dataset.theme === 'light';
@@ -176,12 +182,13 @@
     stage = document.querySelector('.mesh-stage');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const modal = document.querySelector('dialog');
+  const period = compact ? 42000 : 72000;
   const rotation = canvas.animate([{
     transform: 'rotate(0turn)'
   }, {
     transform: 'rotate(1turn)'
   }], {
-    duration: 92000,
+    duration: period,
     iterations: Infinity,
     easing: 'linear'
   });
@@ -203,6 +210,7 @@
         scale = ratio;
       }
       paint();
+      stage.classList.add('rendered');
     });
   }
 
@@ -230,7 +238,7 @@
   stage.onpointerdown = ev => {
     if (!ev.isPrimary || ev.button !== 0) return;
     stage.setPointerCapture(ev.pointerId);
-    const phi = (rotation.currentTime || 0) * tau / 92000;
+    const phi = (rotation.currentTime || 0) * tau / period;
     drag = [ev.clientX, ev.clientY, cos(phi), sin(phi)];
     sync();
   };
@@ -262,7 +270,11 @@
     if (ev.key === 'ArrowDown') tilt -= .18;
     redraw();
   };
-  new ResizeObserver(redraw).observe(visual);
+  let initialSize = true;
+  new ResizeObserver(() => {
+    if (!initialSize) redraw();
+    initialSize = false;
+  }).observe(visual);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

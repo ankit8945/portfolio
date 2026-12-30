@@ -144,7 +144,7 @@ function resumePDF(person, work, tools, events) {
   text(person.location, right - length(person.location, 10.5), 79, 10.5, false, muted);
   let x = left;
   y = 101;
-  const contacts = [[person.email, person.email ? 'mailto:' + person.email : ''], ['GitHub', person.github],
+  const contacts = [[person.email, person.email ? 'mailto:' + person.email : ''], ['Portfolio', person.site], ['GitHub', person.github],
     ['LinkedIn', person.linkedin]];
   for (const [label, address] of contacts) {
     if (!address || !(validWeb(address) || address.startsWith('mailto:'))) continue;
@@ -189,7 +189,7 @@ function resumePDF(person, work, tools, events) {
     paragraph(p.stack, left, width, 10.1, 17, ink);
     y += 19;
   }
-  if (tools.length) heading('Technical skills');
+  if (tools.length) heading('Coursework & tools');
   for (const item of tools) {
     room(20);
     text(item.title, left, y, 10.5, true);

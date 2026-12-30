@@ -48,6 +48,8 @@ const schema = {
   mainEntity: {
     '@type': 'Person',
     name: p.name,
+    image: new URL('assets/ankit.webp', p.site).href,
+    affiliation: { '@type': 'CollegeOrUniversity', name: p.college },
     url: p.site,
     description: p.intro,
     sameAs: [p.github, p.linkedin].filter(Boolean)
@@ -60,9 +62,11 @@ const schema = {
     url: q.demo || undefined
   }))
 };
-const title = esc(p.name + ' — ' + p.role),
-  desc = esc(p.name + ' is a ' + p.role.toLowerCase() + ' and B.Tech computer science student based in ' +
-    p.location + '. Explore web projects, technical skills and hackathon work.');
+const title = esc(p.name + ' — ' + p.role);
+const desc = esc(p.name + ' is a B.Tech computer science student in ' + p.location +
+  '. Explore hackathon projects, case studies and contact details for software engineering internships.');
+const image = esc(new URL('assets/social.png', p.site).href);
+const imageAlt = esc(p.name + ' · ' + p.role + ' · ' + p.location);
 html = html.replace(/<title>.*?<\/title>/, () => '<title>' + title +
   '</title>').replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="' + desc + '">');
 html = html.replace(/\s*<!-- discovery -->[\s\S]*?<!-- end discovery -->/, '');
@@ -72,9 +76,31 @@ const tags = [
   '<meta property="og:url" content="' + esc(p.site) + '">',
   '<meta property="og:type" content="profile">',
   '<meta property="og:title" content="' + title + '">', '<meta property="og:description" content="' + desc + '">',
-  '<meta name="twitter:card" content="summary">',
+  '<meta property="og:image" content="' + image + '">',
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta property="og:image:type" content="image/png">',
+  '<meta property="og:image:alt" content="' + imageAlt + '">',
+  '<meta name="twitter:card" content="summary_large_image">',
+  '<meta name="twitter:image" content="' + image + '">',
+  '<meta name="twitter:image:alt" content="' + imageAlt + '">',
   '<meta name="twitter:title" content="' + title + '">',
   '<meta name="twitter:description" content="' + desc + '">', '<script type="application/ld+json">' +
   JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>', '<!-- end discovery -->'];
 html = html.replace('</head>', () => '  ' + tags.join('\n  ') + '\n</head>');
 writeFileSync(path, html);
+
+writeFileSync(new URL('robots.txt', path), [
+  'User-agent: *',
+  'Allow: /',
+  'Sitemap: ' + new URL('sitemap.xml', p.site).href,
+  ''
+].join('\n'));
+
+writeFileSync(new URL('sitemap.xml', path), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  '  <url><loc>' + esc(p.site) + '</loc></url>',
+  '</urlset>',
+  ''
+].join('\n'));
